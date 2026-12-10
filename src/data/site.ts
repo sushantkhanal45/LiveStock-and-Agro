@@ -26,7 +26,12 @@ export const SITE = {
     country: "Nepal",
     full: "Mahagadhimai-05, Kabahi Jabadi, Bara, Nepal",
   },
-  logo: "/logo.png",
+  logo: "/logo.jpg",
+  /**
+   * The crest occupies the middle ~73% of logo.jpg (white margin around it).
+   * Zoom so it fills the circular frame. Set to 1 for a tightly-cropped logo.
+   */
+  logoZoom: 1.32,
   mapQuery: "Kabahi Jabadi, Mahagadhimai, Bara, Nepal",
 } as const;
 

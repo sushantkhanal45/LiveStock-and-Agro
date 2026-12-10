@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { SITE } from "@/data/site";
 
-/** Vector crest used whenever `public/logo.png` is missing or fails to load. */
+/** Vector crest used whenever the logo image is missing or fails to load. */
 export function CrestFallback({
   className = "",
   decorative = false,
@@ -73,9 +73,10 @@ interface LogoProps {
 }
 
 /**
- * Circular framed company logo. The vector crest is always painted underneath;
- * `public/logo.png` fades in on top once it has loaded. If the PNG is missing
- * the crest simply stays visible — no broken-image flash, even before JS runs.
+ * Circular framed company logo. `public/logo.jpg` paints immediately (no JS
+ * needed) on top of the vector crest. If the image is missing, the empty alt
+ * keeps browsers from drawing a broken-image icon, and once hydrated the img is
+ * removed so the crest underneath shows cleanly.
  */
 export default function Logo({
   size = 48,
@@ -83,7 +84,6 @@ export default function Logo({
   ringClassName = "ring-2 ring-wheat/70",
   preload,
 }: LogoProps) {
-  const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
   return (
@@ -101,10 +101,8 @@ export default function Logo({
           width={size}
           height={size}
           preload={preload}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setLoaded(true)}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ transform: `scale(${SITE.logoZoom})` }}
           onError={() => setFailed(true)}
         />
       )}

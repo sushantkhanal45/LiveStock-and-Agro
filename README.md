@@ -20,8 +20,9 @@ npm run dev                  # http://localhost:3000
 
 ### Add the company logo
 
-Save the official logo as **`public/logo.png`** (square image works best; it's shown
-in a circular frame). If the file is missing, a built-in vector crest showing
+The official logo lives at **`public/logo.jpg`** (square image; it's shown in a
+circular frame). To use a different file, change `logo` in `src/data/site.ts`; if
+the new image has no white margin around the crest, set `logoZoom` to `1`. If the file is missing, a built-in vector crest showing
 "Est. 2026" is shown instead, so the site never displays a broken image.
 
 ---
