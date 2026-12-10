@@ -35,7 +35,7 @@ next.config.ts               output: "export", unoptimized images
 src/app/layout.tsx           fonts (Playfair Display, Plus Jakarta Sans, Noto Sans Devanagari) + SEO metadata
 src/app/globals.css          brand palette & animations (Tailwind v4 @theme)
 src/app/page.tsx             assembles the page
-src/app/icon.svg             favicon crest
+src/app/favicon.ico, icon.png, apple-icon.png   tab/home-screen icons (cut from logo.jpg)
 src/data/site.ts             company name, address, phone numbers, map + nav links
 src/data/commodities.ts      8 commodities, 6 registered operations, farming loop
 src/components/
