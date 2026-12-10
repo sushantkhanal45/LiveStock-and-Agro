@@ -1,0 +1,9 @@
+# Apache / cPanel: serve the branded 404 page for unknown URLs.
+ErrorDocument 404 /404.html
+
+# Long-cache hashed build assets.
+<IfModule mod_headers.c>
+  <FilesMatch "^_next/static/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -1,12 +1,12 @@
 # Enlighten Agro & Livestock Pvt. Ltd. — Website
 
-Static single-page website for **Enlighten Agro & Livestock Pvt. Ltd.** (Est. 2026),
+Multi-page company website for **Enlighten Agro & Livestock Pvt. Ltd.** (Est. 2026),
 Mahagadhimai-05, Kabahi Jabadi, Bara, Nepal.
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4** and
-**lucide-react**. It builds to a plain static `out/` folder, so it runs on Vercel,
-Netlify, cPanel or any static host without a server. The contact/order form
-sends inquiries straight into a **Google Sheet** through a Google Apps Script web app.
+Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and
+**lucide-react**. Every page is pre-rendered to plain HTML in `out/`, so it runs on
+Vercel, Netlify, cPanel or any static host with no server. Order inquiries go straight
+into a **Google Sheet** through a Google Apps Script web app.
 
 ---
 
@@ -14,44 +14,122 @@ sends inquiries straight into a **Google Sheet** through a Google Apps Script we
 
 ```bash
 npm install
-cp .env.example .env.local   # then paste your Apps Script URL (see below)
+cp .env.example .env.local   # fill in the two values (see "Environment variables")
 npm run dev                  # http://localhost:3000
 ```
 
-### Add the company logo
+## Pages
 
-The official logo lives at **`public/logo.jpg`** (square image; it's shown in a
-circular frame). To use a different file, change `logo` in `src/data/site.ts`; if
-the new image has no white margin around the crest, set `logoZoom` to `1`. If the file is missing, a built-in vector crest showing
-"Est. 2026" is shown instead, so the site never displays a broken image.
+| URL | Purpose |
+| --- | --- |
+| `/` | Home: hero, product categories, featured products, company snapshot, farming model, operations, why us, ordering steps |
+| `/about/` | Story, mission & vision, values, company profile |
+| `/products/` | Full catalogue with category tabs and instant search (English or Nepali) |
+| `/products/<slug>/` | One page per product (8 pages): overview, highlights, buyers, order card, related products |
+| `/operations/` | The 6 registered operations (व्यवसायका कारोबारहरु) + interactive integrated-farming loop |
+| `/wholesale/` | Who we supply, ordering process, FAQ |
+| `/contact/` | Inquiry form (Google Sheets), call / WhatsApp, map, FAQ |
+| `/privacy/` | Privacy notice for the inquiry form |
+| 404 | Branded "page not found" with product shortcuts |
+
+Every page has its own title, description, canonical URL, social preview image and
+schema.org structured data (Organization, Product, BreadcrumbList, FAQPage).
+`sitemap.xml`, `robots.txt` and a web manifest are generated at build time.
+
+**Pre-filled inquiries:** any link to `/contact/?product=<slug>&type=wholesale|retail|partnership`
+opens the form with that product and inquiry type already selected. Use the helper
+`inquiryHref()` in `src/lib/routes.ts` to build these links.
+
+**Always-on contact:** phones get a bottom bar (Call · WhatsApp · Get a Quote), and
+desktops get a floating WhatsApp button.
 
 ---
 
-## Project structure
+## Architecture
 
 ```
-next.config.ts               output: "export", unoptimized images
-.env.example                 NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL=
-src/app/layout.tsx           fonts (Playfair Display, Plus Jakarta Sans, Noto Sans Devanagari) + SEO metadata
-src/app/globals.css          brand palette & animations (Tailwind v4 @theme)
-src/app/page.tsx             assembles the page
-src/app/favicon.ico, icon.png, apple-icon.png   tab/home-screen icons (cut from logo.jpg)
-src/data/site.ts             company name, address, phone numbers, map + nav links
-src/data/commodities.ts      8 commodities, 6 registered operations, farming loop
-src/components/
-  Navbar.tsx                 top info bar + sticky glass navbar + mobile menu
-  Hero.tsx                   hero with CTAs and emblem card
-  CommodityGrid.tsx          filterable commodity explorer with "Inquire" buttons
-  OperationsSection.tsx      bilingual registered operations + integrated farming loop
-  WhyChooseUs.tsx            reasons to choose the farm
-  ContactSection.tsx         inquiry form (Google Sheets), call/WhatsApp cards, map
-  Footer.tsx                 footer
-  InquiryContext.tsx         shared state: "Inquire" buttons preselect the form
-  InquiryButton.tsx, Logo.tsx, icons.tsx
+src/
+  app/                      routes only: each page composes sections + sets metadata
+    layout.tsx              fonts, default metadata, Navbar/Footer/ContactDock, org JSON-LD
+    page.tsx                home
+    about/ products/ products/[slug]/ operations/ wholesale/ contact/ privacy/
+    not-found.tsx  sitemap.ts  robots.ts  manifest.ts  favicon.ico  icon.png  apple-icon.png
+  content/                  ✏️ ALL business content lives here (typed)
+    company.ts              name, address, phones, contact person, logo assets
+    products.ts             the 8 products: text, highlights, buyers, order details, photo
+    operations.ts           6 registered operations, farming-loop steps, "why us" points
+    faqs.ts                 ordering FAQ
+  components/
+    brand/                  Logo, WhatsApp icon
+    layout/                 Navbar (+ products menu, mobile drawer), Footer, ContactDock
+    ui/                     Button, Section/Container/SectionHeading, PageHeader (+breadcrumbs), JsonLd
+    sections/               HomeHero, FarmingLoop, OperationsGrid, OrderProcess, ValueProps, FaqList, CtaBand
+    products/               ProductCard, ProductMedia, ProductExplorer
+    contact/                InquiryForm, ContactChannels
+  lib/
+    routes.ts               every URL + inquiryHref() + main navigation
+    seo.ts                  pageMetadata(), absoluteUrl(), SITE_URL, OG image
+    schema.ts               JSON-LD builders
+    inquiry.ts              inquiry types + submitInquiry() (Google Sheets webhook)
+    contact.ts              tel:/WhatsApp/map links, Nepal phone validation
+    cn.ts                   className helper
+public/
+  logo.jpg                  original official logo
+  brand/crest-*.webp        optimised round crest (128/256/512) used in the UI
+  og-image.jpg              1200×630 social preview
+  .htaccess                 404 page + caching for Apache/cPanel
 ```
 
-To change phone numbers, address or products, edit the files in `src/data/`.
-Every section reads from them.
+**Design decisions**
+
+- **Server Components by default.** Only the interactive pieces ship JavaScript
+  (navbar, product explorer, farming loop, inquiry form); everything else is static HTML.
+- **Content separated from layout.** Editing `src/content/*` updates every page,
+  the footer, the navbar menu, the sitemap and the structured data together.
+- **Static product pages** come from `generateStaticParams`; unknown slugs return 404
+  (`dynamicParams = false`).
+- **`trailingSlash: true`** writes `about/index.html` etc., so clean URLs work on any
+  static host without rewrite rules.
+- **Works without JavaScript:** navigation, FAQ (`<details>`), the inquiry form
+  markup and scroll animations (CSS scroll-driven, skipped if unsupported or if the
+  visitor prefers reduced motion).
+
+---
+
+## Editing content
+
+| To change… | Edit |
+| --- | --- |
+| Phone numbers, address, contact person | `src/content/company.ts` |
+| Product text, highlights, order details | `src/content/products.ts` |
+| Add a product | add an entry to `PRODUCTS` in `src/content/products.ts`; its page, menu link, sitemap entry and form option appear automatically |
+| Registered operations / farming steps | `src/content/operations.ts` |
+| FAQ | `src/content/faqs.ts` |
+| Brand colours & fonts | `src/app/globals.css` (`@theme`) and `src/app/layout.tsx` |
+
+### Add real farm photos (recommended)
+
+Real photos are the biggest single improvement you can make. Save them as, for example,
+`public/images/products/freshwater-fish.jpg` (landscape, about 1600×1000, under 300 KB),
+then set the `image` field on that product:
+
+```ts
+{ slug: "freshwater-fish", /* … */ image: "/images/products/freshwater-fish.jpg" }
+```
+
+The card, detail page and structured data switch to the photo automatically. Until
+then, a branded illustration is shown.
+
+---
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Live site address, e.g. `https://www.yourdomain.com.np`. Used for canonical URLs, sitemap, robots.txt and social previews. **Set this before going live.** |
+| `NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL` | Google Apps Script `/exec` URL that receives inquiries (setup below). |
+
+Both are baked in at **build time**, so rebuild after changing them.
 
 ---
 
@@ -232,7 +310,7 @@ npx serve out
 | --- | --- |
 | **Vercel** | Import the repo. Framework: Next.js. Add `NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL` under *Settings → Environment Variables*, then redeploy. |
 | **Netlify** | Build command `npm run build`, publish directory `out`. Add the env var under *Site configuration → Environment variables*. |
-| **cPanel / any static host** | Run `npm run build` locally with `.env.local` filled in, then upload the **contents** of `out/` into `public_html/` (File Manager or FTP). |
+| **cPanel / any static host** | Run `npm run build` locally with `.env.local` filled in, then upload the **contents** of `out/` into `public_html/` (File Manager or FTP). Include the hidden `.htaccess` file; it serves the branded 404 page. |
 
 ---
 
