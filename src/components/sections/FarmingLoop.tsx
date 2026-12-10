@@ -38,7 +38,7 @@ function usePrefersReducedMotion() {
  * (1 → 2 → 3 → 4 → 1 …). A progress bar on the active card shows the time
  * left, and its animation ending is what advances the loop, so pausing the
  * bar pauses the loop with no timers to keep in sync. It pauses while the
- * section is off screen or under the pointer or keyboard focus, stops when
+ * section is off screen or a keyboard user has tabbed into it, stops when
  * the visitor picks a stage themselves, and never starts for visitors who
  * prefer reduced motion. The Pause/Play button satisfies WCAG 2.2.2.
  */
@@ -46,7 +46,6 @@ export default function FarmingLoop() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,7 +67,7 @@ export default function FarmingLoop() {
   }, []);
 
   const autoplay = playing && !reducedMotion;
-  const running = autoplay && inView && !hovered && !focused;
+  const running = autoplay && inView && !focused;
 
   const choose = (index: number) => {
     setActive(index);
@@ -80,9 +79,9 @@ export default function FarmingLoop() {
   return (
     <div
       ref={rootRef}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      // Only keyboard focus pauses: a mouse click also focuses the button it
+      // hits, and that must not freeze the tour (e.g. after "Play tour").
+      onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
