@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+ * Brand palette (matches the circular crest logo)
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-forest: #14451d;
+  --color-forest-dark: #0e3315;
+  --color-forest-light: #1f6a2c;
+  --color-wheat: #c89428;
+  --color-wheat-light: #e2b24a;
+  --color-cream: #f9f8f3;
+  --color-ink: #1c2a1f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif: var(--font-playfair), var(--font-devanagari), Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-devanagari), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-nepali: var(--font-devanagari), var(--font-jakarta), sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor targets so the sticky navbar does not cover headings. */
+  scroll-padding-top: 5.5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-wheat-light);
+  color: var(--color-forest-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle organic grain pattern used on light sections */
+.bg-field-pattern {
+  background-image: radial-gradient(
+    rgb(20 69 29 / 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
 }
