@@ -9,6 +9,9 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   output: "export",
+  // Emit /about/index.html instead of /about.html so every static host
+  // (Apache/cPanel, Nginx, Netlify, Vercel) serves clean URLs without rewrites.
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },

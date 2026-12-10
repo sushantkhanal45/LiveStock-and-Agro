@@ -45,7 +45,7 @@
 html {
   scroll-behavior: smooth;
   /* Offset anchor targets so the sticky navbar does not cover headings. */
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -80,4 +80,32 @@ body {
     transparent 1px
   );
   background-size: 22px 22px;
+}
+
+/* Scroll-reveal: pure CSS (scroll-driven animations). Browsers without
+ * support simply show the content — no JS, no layout shift. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* <details> accordions: hide the default marker */
+summary::-webkit-details-marker {
+  display: none;
 }

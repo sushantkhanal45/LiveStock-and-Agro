@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Noto_Sans_Devanagari,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Noto_Sans_Devanagari, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import ContactDock from "@/components/layout/ContactDock";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
+import JsonLd from "@/components/ui/JsonLd";
+import { COMPANY } from "@/content/company";
+import { organizationSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -28,27 +31,36 @@ const devanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Enlighten Agro & Livestock Pvt. Ltd. | Est. 2026 | Bara, Nepal",
-  description:
-    "Freshwater fish, local chicks, broiler poultry, goats, swine, paddy and integrated mixed farming from Mahagadhimai-05, Kabahi Jabadi, Bara, Nepal. Wholesale and retail orders welcome.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${COMPANY.legalName} | Livestock, Fish & Integrated Farming in Bara, Nepal`,
+    template: `%s | ${COMPANY.shortName}`,
+  },
+  description: COMPANY.description,
+  applicationName: COMPANY.shortName,
   keywords: [
     "Enlighten Agro",
-    "livestock Nepal",
-    "fish farming Bara",
-    "broiler poultry Nepal",
-    "goat farming",
-    "swine farming",
+    "Enlighten Agro & Livestock",
+    "livestock farm Bara",
+    "fish farming Nepal",
+    "broiler poultry Bara",
+    "local chicks Nepal",
+    "goat farming Nepal",
+    "swine farming Nepal",
     "Mahagadhimai",
+    "Kabahi Jabadi",
     "माछा पालन",
     "बाख्रा पालन",
   ],
+  authors: [{ name: COMPANY.legalName }],
+  creator: COMPANY.legalName,
+  formatDetection: { telephone: true },
   openGraph: {
-    title: "Enlighten Agro & Livestock Pvt. Ltd.",
-    description:
-      "Sustainable livestock, aquaculture and integrated farming in Mahagadhimai, Bara. Est. 2026.",
     type: "website",
+    siteName: COMPANY.legalName,
     locale: "en_US",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -61,7 +73,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${playfair.variable} ${jakarta.variable} ${devanagari.variable} antialiased`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-wheat focus:px-4 focus:py-2 focus:font-semibold focus:text-forest-dark"
+        >
+          Skip to content
+        </a>
+        <JsonLd data={organizationSchema()} />
+        <Navbar />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <ContactDock />
+      </body>
     </html>
   );
 }
