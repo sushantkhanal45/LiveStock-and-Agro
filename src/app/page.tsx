@@ -151,7 +151,11 @@ export default function HomePage() {
       {/* Registered operations */}
       <Section tone="cream">
         <SectionHeading
-          eyebrow="व्यवसायका कारोबारहरु"
+          eyebrow={
+            <span lang="ne" className="text-sm">
+              व्यवसायका कारोबारहरु
+            </span>
+          }
           title="Six registered agro operations"
           description="Our company is registered for the following agricultural and livestock activities."
         />

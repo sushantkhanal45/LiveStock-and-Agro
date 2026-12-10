@@ -109,3 +109,10 @@ body {
 summary::-webkit-details-marker {
   display: none;
 }
+
+/* Letter-spacing breaks Devanagari conjuncts; keep Nepali text natural. */
+[lang="ne"] {
+  letter-spacing: normal;
+  text-transform: none;
+  font-family: var(--font-nepali);
+}

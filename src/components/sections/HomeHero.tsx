@@ -65,7 +65,7 @@ export default function HomeHero() {
 
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-cream/15 pt-8">
             {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse">
+              <div key={s.label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-1 text-xs leading-snug text-cream/70 sm:text-sm">{s.label}</dt>
                 <dd className="font-serif text-3xl font-bold lining-nums text-wheat-light sm:text-4xl">{s.value}</dd>
               </div>
