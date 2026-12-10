@@ -116,8 +116,8 @@ Alt text and licence credits are in `src/content/photos.ts`.
 
 The current photos are **illustrative, freely licensed images from Wikimedia
 Commons** (CC BY / CC BY-SA), not photos of the Enlighten Agro farm. The licences
-require credit, so each detail page shows a credit line and `/credits/` lists them all.
-Keep these in place while the photos are used.
+require credit: they are all listed on the `/credits/` page, linked from the footer of
+every page. Keep that page and link in place while these photos are used.
 
 **Replacing with your own farm photos (recommended):** take landscape photos, save
 both sizes under the same file names (overwrite the old ones), then remove that

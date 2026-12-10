@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WhatsAppIcon } from "@/components/brand/icons";
 import ProductCard from "@/components/products/ProductCard";
-import PhotoCredit from "@/components/products/PhotoCredit";
 import ProductMedia from "@/components/products/ProductMedia";
 import CtaBand from "@/components/sections/CtaBand";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/Button";
@@ -71,7 +70,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <ProductMedia product={product} large preload className="aspect-[16/10] rounded-[2rem] shadow-xl shadow-forest/10" />
-            <PhotoCredit slug={product.slug} className="mt-3 px-2" />
 
             <div className="mt-10 space-y-4 text-base leading-relaxed text-ink/80 sm:text-lg">
               {product.overview.map((para) => (
