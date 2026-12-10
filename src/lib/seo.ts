@@ -16,6 +16,14 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${clean}`;
 }
 
+/** Social preview image (1200×630) shared by every page. */
+export const OG_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${COMPANY.legalName} — livestock, fish and integrated farming in Bara, Nepal`,
+};
+
 interface PageMetaInput {
   title: string;
   description: string;
@@ -38,11 +46,13 @@ export function pageMetadata({ title, description, path, absoluteTitle }: PageMe
       description,
       siteName: COMPANY.legalName,
       locale: "en_US",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: absoluteTitle ? title : `${title} | ${COMPANY.shortName}`,
       description,
+      images: [OG_IMAGE.url],
     },
   };
 }

@@ -6,7 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import JsonLd from "@/components/ui/JsonLd";
 import { COMPANY } from "@/content/company";
 import { organizationSchema } from "@/lib/schema";
-import { SITE_URL } from "@/lib/seo";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -59,8 +59,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: COMPANY.legalName,
     locale: "en_US",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = {
