@@ -1,0 +1,87 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { SITE } from "@/data/site";
+
+/** Vector crest used whenever `public/logo.png` is missing or fails to load. */
+export function CrestFallback({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      className={className}
+      role="img"
+      aria-label={`${SITE.name} crest`}
+    >
+      <defs>
+        <path id="crest-top" d="M22 60a38 38 0 0 1 76 0" />
+        <path id="crest-bottom" d="M18 60a42 42 0 0 0 84 0" />
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="#14451D" />
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#C89428" strokeWidth="3" />
+      <circle cx="60" cy="60" r="34" fill="#0E3315" stroke="#E2B24A" strokeWidth="1.5" />
+      <text fill="#E2B24A" fontSize="9" fontWeight="700" letterSpacing="1.5">
+        <textPath href="#crest-top" startOffset="50%" textAnchor="middle">
+          ENLIGHTEN AGRO
+        </textPath>
+      </text>
+      <text fill="#F9F8F3" fontSize="7.5" fontWeight="600" letterSpacing="1.2">
+        <textPath href="#crest-bottom" startOffset="50%" textAnchor="middle">
+          {`& LIVESTOCK • ${SITE.estLabel.toUpperCase()}`}
+        </textPath>
+      </text>
+      {/* wheat stalk */}
+      <path d="M60 84V40" stroke="#E2B24A" strokeWidth="2.5" strokeLinecap="round" />
+      <g fill="#E2B24A">
+        <ellipse cx="54" cy="50" rx="3.4" ry="6.5" transform="rotate(-32 54 50)" />
+        <ellipse cx="66" cy="50" rx="3.4" ry="6.5" transform="rotate(32 66 50)" />
+        <ellipse cx="54" cy="61" rx="3.4" ry="6.5" transform="rotate(-32 54 61)" />
+        <ellipse cx="66" cy="61" rx="3.4" ry="6.5" transform="rotate(32 66 61)" />
+        <ellipse cx="60" cy="38" rx="3" ry="6" />
+      </g>
+      {/* field / water line */}
+      <path
+        d="M40 78c7-4 33-4 40 0"
+        stroke="#F9F8F3"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+interface LogoProps {
+  size?: number;
+  className?: string;
+  preload?: boolean;
+}
+
+/**
+ * Circular framed company logo. Loads `public/logo.png` and falls back to the
+ * vector crest if the file is missing.
+ */
+export default function Logo({ size = 48, className = "", preload }: LogoProps) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <span
+      className={`relative inline-flex shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-wheat/70 shadow-sm ${className}`}
+      style={{ width: size, height: size }}
+    >
+      {failed ? (
+        <CrestFallback className="h-full w-full" />
+      ) : (
+        <Image
+          src={SITE.logo}
+          alt={`${SITE.name} logo`}
+          width={size}
+          height={size}
+          preload={preload}
+          className="h-full w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  );
+}
