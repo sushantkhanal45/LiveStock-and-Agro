@@ -100,7 +100,7 @@ export default function CommodityGrid() {
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-wheat">
             Commodity hamro ma vako
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-forest sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-serif text-balance text-3xl font-bold text-forest sm:text-4xl lg:text-5xl">
             Our Commodities
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink/70 sm:text-lg">

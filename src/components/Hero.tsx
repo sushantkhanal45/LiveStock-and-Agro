@@ -40,7 +40,7 @@ export default function Hero() {
             {SITE.estLabel} • Bara, Nepal
           </p>
 
-          <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 font-serif text-balance text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
             Sustainable livestock, aquaculture &amp;{" "}
             <span className="bg-gradient-to-r from-wheat-light to-wheat bg-clip-text text-transparent">
               integrated farming
@@ -76,7 +76,7 @@ export default function Hero() {
             {STATS.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-3xl font-bold text-wheat-light sm:text-4xl">
+                <dd className="font-serif text-3xl font-bold lining-nums text-wheat-light sm:text-4xl">
                   {s.value}
                 </dd>
                 <dd className="mt-1 text-xs leading-snug text-cream/70 sm:text-sm">

@@ -15,7 +15,7 @@ export default function OperationsSection() {
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-wheat">
               Registered Business Scope
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-forest sm:text-4xl">
+            <h2 className="mt-3 font-serif text-balance text-3xl font-bold leading-tight text-forest sm:text-4xl">
               <span lang="ne" className="font-nepali">
                 व्यवसायका कारोबारहरु
               </span>
@@ -51,7 +51,7 @@ export default function OperationsSection() {
                 >
                   <span
                     aria-hidden
-                    className="absolute right-5 top-4 font-serif text-4xl font-bold text-forest/8 transition group-hover:text-wheat/30"
+                    className="absolute right-5 top-4 font-serif text-4xl font-bold lining-nums text-forest/8 transition group-hover:text-wheat/30"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>

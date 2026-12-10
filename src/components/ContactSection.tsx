@@ -161,7 +161,7 @@ export default function ContactSection() {
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-wheat">
             Contact &amp; Orders
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-forest sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-serif text-balance text-3xl font-bold text-forest sm:text-4xl lg:text-5xl">
             Book an order or ask for today&apos;s rate
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink/70 sm:text-lg">
@@ -460,7 +460,7 @@ export default function ContactSection() {
                   <span className="block text-xs font-semibold uppercase tracking-wider text-wheat">
                     {p.person ? "Contact Person" : `Farm Line ${i + 1}`}
                   </span>
-                  <span className="block font-serif text-lg font-bold text-forest">{p.local}</span>
+                  <span className="block font-serif text-lg font-bold tabular-nums lining-nums text-forest">{p.local}</span>
                   {p.person && <span className="block text-sm text-ink/70">{p.person}</span>}
                 </span>
                 <Phone className="ml-auto h-5 w-5 shrink-0 text-forest/30 transition group-hover:text-forest" aria-hidden />
