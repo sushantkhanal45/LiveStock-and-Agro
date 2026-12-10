@@ -116,3 +116,13 @@ summary::-webkit-details-marker {
   text-transform: none;
   font-family: var(--font-nepali);
 }
+
+/* Fills the active farming-loop stage card; its end advances the loop. */
+@keyframes stage-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
