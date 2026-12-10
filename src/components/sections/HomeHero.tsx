@@ -27,7 +27,8 @@ export default function HomeHero() {
         <div className="animate-fade-up">
           <p className="inline-flex items-center gap-2 rounded-full border border-wheat/40 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-wheat-light backdrop-blur">
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
-            {COMPANY.entityType} • {COMPANY.estLabel}
+            <span className="sm:hidden">Pvt. Ltd.</span>
+            <span className="hidden sm:inline">{COMPANY.entityType}</span> • {COMPANY.estLabel}
           </p>
 
           <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.1] text-balance sm:text-5xl lg:text-6xl">

@@ -237,9 +237,11 @@ export default function Navbar() {
               <Phone className="h-4 w-4 text-wheat" aria-hidden />
               {PRIMARY_PHONE.local}
             </a>
-            <Link href={inquiryHref()} className={buttonClasses("primary", "sm", "hidden px-5 py-2.5 sm:inline-flex")}>
-              Get a Quote
-            </Link>
+            <div className="hidden sm:block">
+              <Link href={inquiryHref()} className={buttonClasses("primary", "sm", "px-5 py-2.5")}>
+                Get a Quote
+              </Link>
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}

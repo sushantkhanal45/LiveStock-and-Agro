@@ -27,7 +27,9 @@ export default function CtaBand({
           <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-wheat/15 blur-3xl" />
           <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-5">
-              <Logo size={64} className="hidden sm:inline-flex" decorative />
+              <div className="hidden shrink-0 sm:block">
+                <Logo size={64} decorative />
+              </div>
               <div>
                 <h2 className="font-serif text-2xl font-bold text-forest text-balance sm:text-3xl">{title}</h2>
                 <p className="mt-2 max-w-xl text-ink/70">{text}</p>
