@@ -114,6 +114,12 @@ Each product uses two WebP files in `public/images/products/`:
 `<slug>.webp` (1600×1000, detail page) and `<slug>-card.webp` (800×500, cards).
 Alt text and licence credits are in `src/content/photos.ts`.
 
+The home page hero uses its own crops of the five livestock photos in
+`public/images/hero/`: `<slug>.webp` (portrait, 720×900 or smaller), `<slug>-thumb.webp`
+(128×128, the round picker) and `fields.webp` (the background, cut from the paddy photo).
+When you replace a livestock photo, replace its two hero files too. The headline word
+for each product is set in `HEADLINE_WORDS` in `src/components/sections/HomeHero.tsx`.
+
 The current photos are **illustrative, freely licensed images from Wikimedia
 Commons** (CC BY / CC BY-SA), not photos of the Enlighten Agro farm. The licences
 require credit: they are all listed on the `/credits/` page, linked from the footer of
