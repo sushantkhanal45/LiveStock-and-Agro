@@ -54,6 +54,8 @@ export function CrestFallback({ className = "" }: { className?: string }) {
 interface LogoProps {
   size?: number;
   className?: string;
+  /** Override the default gold frame ring */
+  ringClassName?: string;
   preload?: boolean;
 }
 
@@ -61,12 +63,17 @@ interface LogoProps {
  * Circular framed company logo. Loads `public/logo.png` and falls back to the
  * vector crest if the file is missing.
  */
-export default function Logo({ size = 48, className = "", preload }: LogoProps) {
+export default function Logo({
+  size = 48,
+  className = "",
+  ringClassName = "ring-2 ring-wheat/70",
+  preload,
+}: LogoProps) {
   const [failed, setFailed] = useState(false);
 
   return (
     <span
-      className={`relative inline-flex shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-wheat/70 shadow-sm ${className}`}
+      className={`relative inline-flex shrink-0 overflow-hidden rounded-full bg-white shadow-sm ${ringClassName} ${className}`}
       style={{ width: size, height: size }}
     >
       {failed ? (
