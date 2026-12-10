@@ -15,6 +15,7 @@ const COMPANY_LINKS = [
   { href: ROUTES.wholesale, label: "Wholesale & Bulk Orders" },
   { href: ROUTES.contact, label: "Contact" },
   { href: ROUTES.privacy, label: "Privacy Notice" },
+  { href: ROUTES.credits, label: "Photo Credits" },
 ];
 
 export default function Footer() {

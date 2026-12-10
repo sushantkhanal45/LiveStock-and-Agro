@@ -14,9 +14,7 @@ import {
  * Product catalogue. Each entry generates a card on /products and a static
  * detail page at /products/<slug>.
  *
- * To show a real farm photo, drop it in /public/images/products/ and set
- * `image` (e.g. "/images/products/freshwater-fish.jpg"). Until then a branded
- * illustration is shown.
+ * Photos and their licence credits live in `photos.ts` (keyed by slug).
  */
 
 export type ProductCategory = "livestock" | "crops";
@@ -43,7 +41,6 @@ export interface Product {
   idealFor: string[];
   specs: ProductSpec[];
   icon: LucideIcon;
-  image?: string;
   featured?: boolean;
 }
 

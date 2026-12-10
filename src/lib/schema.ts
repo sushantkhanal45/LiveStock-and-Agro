@@ -1,4 +1,5 @@
 import { COMPANY, PHONES } from "@/content/company";
+import { photoFor } from "@/content/photos";
 import { PRODUCTS, type Product } from "@/content/products";
 import { REGISTERED_OPERATIONS } from "@/content/operations";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
@@ -54,6 +55,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 }
 
 export function productSchema(p: Product) {
+  const photo = photoFor(p.slug);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -64,7 +66,7 @@ export function productSchema(p: Product) {
     url: absoluteUrl(`/products/${p.slug}`),
     brand: { "@type": "Brand", name: COMPANY.shortName },
     manufacturer: { "@id": `${SITE_URL}/#organization` },
-    ...(p.image ? { image: `${SITE_URL}${p.image}` } : {}),
+    ...(photo ? { image: `${SITE_URL}${photo.src}` } : {}),
   };
 }
 

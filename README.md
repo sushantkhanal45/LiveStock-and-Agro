@@ -30,6 +30,7 @@ npm run dev                  # http://localhost:3000
 | `/wholesale/` | Who we supply, ordering process, FAQ |
 | `/contact/` | Inquiry form (Google Sheets), call / WhatsApp, map, FAQ |
 | `/privacy/` | Privacy notice for the inquiry form |
+| `/credits/` | Licence credits for the illustrative product photos |
 | 404 | Branded "page not found" with product shortcuts |
 
 Every page has its own title, description, canonical URL, social preview image and
@@ -107,18 +108,22 @@ public/
 | FAQ | `src/content/faqs.ts` |
 | Brand colours & fonts | `src/app/globals.css` (`@theme`) and `src/app/layout.tsx` |
 
-### Add real farm photos (recommended)
+### Product photos
 
-Real photos are the biggest single improvement you can make. Save them as, for example,
-`public/images/products/freshwater-fish.jpg` (landscape, about 1600×1000, under 300 KB),
-then set the `image` field on that product:
+Each product uses two WebP files in `public/images/products/`:
+`<slug>.webp` (1600×1000, detail page) and `<slug>-card.webp` (800×500, cards).
+Alt text and licence credits are in `src/content/photos.ts`.
 
-```ts
-{ slug: "freshwater-fish", /* … */ image: "/images/products/freshwater-fish.jpg" }
-```
+The current photos are **illustrative, freely licensed images from Wikimedia
+Commons** (CC BY / CC BY-SA), not photos of the Enlighten Agro farm. The licences
+require credit, so each detail page shows a credit line and `/credits/` lists them all.
+Keep these in place while the photos are used.
 
-The card, detail page and structured data switch to the photo automatically. Until
-then, a branded illustration is shown.
+**Replacing with your own farm photos (recommended):** take landscape photos, save
+both sizes under the same file names (overwrite the old ones), then remove that
+product's `credit` in `src/content/photos.ts` and update its `alt` text. Your own
+photos need no credit, and once none remain you can drop the Photo Credits link from
+the footer.
 
 ---
 

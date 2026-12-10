@@ -14,6 +14,7 @@ export const ROUTES = {
   wholesale: "/wholesale",
   contact: "/contact",
   privacy: "/privacy",
+  credits: "/credits",
 } as const;
 
 /** Link to the contact page with the inquiry form pre-filled. */

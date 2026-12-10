@@ -1,35 +1,39 @@
 import Image from "next/image";
-import { COMPANY } from "@/content/company";
+import { photoFor } from "@/content/photos";
 import type { Product } from "@/content/products";
 import { cn } from "@/lib/cn";
 
 interface ProductMediaProps {
   product: Product;
   className?: string;
-  /** Larger icon/text for the detail page hero */
+  /** Full-size image + larger fallback illustration for the detail page */
   large?: boolean;
   preload?: boolean;
 }
 
 /**
- * Product visual. Shows the real photo when `product.image` is set, otherwise
- * a branded illustration (icon + Nepali name on a patterned panel).
+ * Product visual. Shows the product photo (card-size in grids, full-size on
+ * the detail page); falls back to a branded illustration if no photo exists.
  */
 export default function ProductMedia({ product, className, large, preload }: ProductMediaProps) {
   const Icon = product.icon;
   const livestock = product.category === "livestock";
+  const photo = photoFor(product.slug);
 
-  if (product.image) {
+  if (photo) {
     return (
       <div className={cn("relative overflow-hidden bg-forest/10", className)}>
         <Image
-          src={product.image}
-          alt={`${product.name} at the ${COMPANY.shortName} farm`}
-          fill
-          sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+          src={large ? photo.src : photo.card}
+          alt={photo.alt}
+          width={large ? 1600 : 800}
+          height={large ? 1000 : 500}
           preload={preload}
-          className="object-cover transition duration-500 group-hover:scale-105"
+          loading={preload ? undefined : "lazy"}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
+        {/* Soft brand tint keeps mixed stock photos visually consistent */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/35 via-transparent to-transparent" />
       </div>
     );
   }
