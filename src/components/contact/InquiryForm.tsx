@@ -162,9 +162,20 @@ export function InquiryForm({ initialProduct = GENERAL_INQUIRY.slug, initialType
     <form onSubmit={handleSubmit} noValidate className="space-y-6" aria-describedby="inquiry-privacy">
       {/* Honeypot — hidden from people, tempting for bots */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        {/* Label and name are deliberately meaningless so browser autofill
+            (which keys on words like "company"/"website") never fills it. */}
         <label>
-          Company website
-          <input type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+          Leave this field empty
+          <input
+            type="text"
+            name="xq_hp_7"
+            tabIndex={-1}
+            autoComplete="new-password"
+            data-lpignore="true"
+            data-1p-ignore
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
         </label>
       </div>
 
