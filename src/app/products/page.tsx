@@ -18,6 +18,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader
+        banner="products"
         eyebrow="Our Products • Commodity hamro ma vako"
         title="Everything we raise and grow"
         description="Livestock and aquaculture are our core business, supported by seasonal crops from the same integrated farm. Filter, search, and open any product for details."

@@ -39,6 +39,7 @@ export default function WholesalePage() {
     <>
       <JsonLd data={faqSchema(ORDER_FAQS)} />
       <PageHeader
+        banner="wholesale"
         eyebrow="Wholesale & bulk orders"
         title="Reliable farm supply for your business"
         description="Fish, poultry, goats, swine and seasonal crops from a single integrated farm — with planned batches and direct contact with the farm."

@@ -27,6 +27,7 @@ export default function OperationsPage() {
   return (
     <>
       <PageHeader
+        banner="operations"
         eyebrow="Registered business scope"
         title={
           <>

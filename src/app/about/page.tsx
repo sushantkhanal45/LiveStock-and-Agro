@@ -52,6 +52,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
+        banner="about"
         eyebrow={`About us • ${COMPANY.estLabel}`}
         title="Integrated farming, rooted in Mahagadhimai"
         description={`${COMPANY.legalName} brings livestock, aquaculture and crop farming together on one farm in Kabahi Jabadi, Bara.`}
