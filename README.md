@@ -157,7 +157,8 @@ Both are baked in at **build time**, so rebuild after changing them.
 ### 2. Add the Apps Script
 
 1. In the sheet, open **Extensions → Apps Script**.
-2. Delete everything in `Code.gs` and paste the script below.
+2. Delete everything in `Code.gs` and paste the script below (the same code is saved in
+   [`google-apps-script/Code.gs`](google-apps-script/Code.gs) for easy copying).
 3. Click **Save** (💾).
 
 ```javascript
