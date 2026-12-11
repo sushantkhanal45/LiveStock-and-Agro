@@ -1,8 +1,10 @@
 import { ChevronRight, Home } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Section";
 import JsonLd from "@/components/ui/JsonLd";
+import { PAGE_BANNERS, type BannerKey } from "@/content/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export interface Crumb {
@@ -16,22 +18,38 @@ interface PageHeaderProps {
   description?: ReactNode;
   /** Trail after "Home"; the last item is the current page */
   crumbs: Crumb[];
+  /** Background photo, from PAGE_BANNERS in src/content/photos.ts */
+  banner?: BannerKey;
   children?: ReactNode;
 }
 
-/** Dark banner used at the top of every inner page, with breadcrumbs. */
-export default function PageHeader({ eyebrow, title, description, crumbs, children }: PageHeaderProps) {
+/** Dark banner used at the top of every inner page, with a background photo and breadcrumbs. */
+export default function PageHeader({ eyebrow, title, description, crumbs, banner = "default", children }: PageHeaderProps) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
+  const photo = PAGE_BANNERS[banner];
 
   return (
-    <header className="relative isolate overflow-hidden bg-gradient-to-br from-forest-dark via-forest to-forest-light text-cream">
+    <header className="relative isolate overflow-hidden bg-forest-dark text-cream">
+      {/* Decorative, so empty alt. Preloaded: it is the largest thing above the fold. */}
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        sizes="100vw"
+        preload
+        className="-z-20 object-cover"
+        style={{ objectPosition: photo.focus }}
+      />
+      {/* Shade: an even green tint (stronger on phones, where text spans the full width),
+          deepest on the left behind the text, and a soft wheat glow top-right. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-forest-dark/75 sm:bg-forest-dark/60" />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 right-[-8%] -z-10 h-[26rem] w-[26rem] rounded-full bg-wheat/20 blur-[110px]"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-dark/80 via-forest-dark/50 to-forest-dark/10"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(#F9F8F3_1px,transparent_1px)] [background-size:26px_26px]"
+        className="pointer-events-none absolute -top-24 right-[-8%] -z-10 h-[26rem] w-[26rem] rounded-full bg-wheat/15 blur-[110px]"
       />
       <JsonLd data={breadcrumbSchema(trail)} />
 

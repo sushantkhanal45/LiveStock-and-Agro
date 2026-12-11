@@ -132,6 +132,19 @@ product's `credit` in `src/content/photos.ts` and update its `alt` text. Your ow
 photos need no credit, and once none remain you can drop the Photo Credits link from
 the footer.
 
+### Page banners
+
+The banner at the top of every inner page (About, Products, Operations, Wholesale,
+Contact, and a shared default for product, privacy and credits pages) has its own
+background photo in `public/images/banners/<key>.webp` (1600×800). The list and the
+phone crop point (`focus`) are in `PAGE_BANNERS` in `src/content/photos.ts`, and a page
+picks one with `<PageHeader banner="about" …>`.
+
+These are **public domain** (CC0, or US-government USAID photos), so they need no
+credit and do not appear on `/credits/`. None of them is used anywhere else on the site.
+They sit under a dark green tint, so they are softened and compressed to about 100 KB.
+To use your own photo, overwrite the file and set its `license` to `"Own photo"`.
+
 ---
 
 ## Environment variables

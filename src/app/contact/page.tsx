@@ -23,6 +23,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
+        banner="contact"
         eyebrow="Contact & Orders"
         title="Book an order or ask for today's rate"
         description="Send us an inquiry and our team will call you back. For urgent orders, call or WhatsApp us directly."
