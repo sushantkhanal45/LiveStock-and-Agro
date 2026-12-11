@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { SITE_PHOTOS } from "./photos";
 import {
   Bird,
   Fish,
@@ -21,6 +22,12 @@ export interface RegisteredOperation {
   icon: LucideIcon;
   /** Related product slugs */
   products: string[];
+  /**
+   * Home-page card background (decorative). Crops in /images/operations/ are cut
+   * from the product photos (credited with them) with the subject near the top,
+   * where the card text does not cover it.
+   */
+  photo: string;
 }
 
 export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
@@ -30,6 +37,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Seasonal paddy cultivation on fertile, manure-enriched Terai farmland.",
     icon: Wheat,
     products: ["rice-paddy"],
+    photo: "/images/operations/rice-paddy.webp",
   },
   {
     nepali: "पन्छीपालन",
@@ -37,6 +45,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Local chicks and broiler poultry raised in clean, biosecure housing.",
     icon: Bird,
     products: ["local-chicks", "broiler-poultry"],
+    photo: "/images/operations/poultry.webp",
   },
   {
     nepali: "अन्य जनावर पालन",
@@ -44,6 +53,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Goats, swine and freshwater fish raised for meat and breeding.",
     icon: PiggyBank,
     products: ["goat-farming", "swine-farming", "freshwater-fish"],
+    photo: "/images/operations/other-livestock.webp",
   },
   {
     nepali: "मिश्रित खेती",
@@ -51,6 +61,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Livestock, fish ponds and crops managed together as one closed-loop system.",
     icon: Recycle,
     products: [],
+    photo: SITE_PHOTOS.mixedFarmingCard.src,
   },
   {
     nepali: "तरकारीबाली",
@@ -58,6 +69,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Fresh vegetables grown in rotation through the seasons.",
     icon: Leaf,
     products: ["seasonal-vegetables"],
+    photo: "/images/operations/vegetables.webp",
   },
   {
     nepali: "खरबुजा र कन्दमूल उत्पादन",
@@ -65,6 +77,7 @@ export const REGISTERED_OPERATIONS: RegisteredOperation[] = [
     description: "Melons, root and tuber crops grown on rotation for local markets.",
     icon: Sprout,
     products: ["melons-tubers"],
+    photo: "/images/operations/melons-tubers.webp",
   },
 ];
 
