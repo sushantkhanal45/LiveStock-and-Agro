@@ -117,3 +117,22 @@ summary::-webkit-details-marker {
     transform: scaleX(1);
   }
 }
+
+/* Hero photos: slow zoom (alternating in / out), centred on each photo's subject. */
+@keyframes ken-burns-in {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ken-burns-out {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
