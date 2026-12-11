@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { COMPANY } from "@/content/company";
-import { photoFor } from "@/content/photos";
+import { photoFor, SITE_PHOTOS, type PhotoCredit } from "@/content/photos";
 import { PRODUCTS } from "@/content/products";
 import { ROUTES } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -18,15 +18,34 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+interface CreditRow {
+  key: string;
+  title: string;
+  href?: string;
+  image: string;
+  alt: string;
+  credit: PhotoCredit;
+}
+
 export default function CreditsPage() {
-  const rows = PRODUCTS.map((p) => ({ product: p, photo: photoFor(p.slug) })).filter((r) => r.photo?.credit);
+  const rows: CreditRow[] = [
+    ...PRODUCTS.flatMap((p) => {
+      const photo = photoFor(p.slug);
+      return photo?.credit
+        ? [{ key: p.slug, title: p.name, href: ROUTES.product(p.slug), image: photo.card, alt: photo.alt, credit: photo.credit }]
+        : [];
+    }),
+    ...Object.entries(SITE_PHOTOS).flatMap(([key, photo]) =>
+      photo.credit ? [{ key, title: photo.usedOn, image: photo.src, alt: photo.alt, credit: photo.credit }] : [],
+    ),
+  ];
 
   return (
     <>
       <PageHeader
         eyebrow="Legal"
         title="Photo credits"
-        description="Product photos on this site are illustrative images shared under Creative Commons licences. We thank the photographers below."
+        description="Photos on this site are illustrative images shared under Creative Commons licences. We thank the photographers below."
         crumbs={[{ name: "Photo Credits", path: ROUTES.credits }]}
       />
       <Section tone="white">
@@ -36,37 +55,39 @@ export default function CreditsPage() {
             website; each adapted image is shared under the same licence as its original.
           </p>
           <ul className="mt-10 divide-y divide-forest/10 overflow-hidden rounded-3xl border border-forest/10">
-            {rows.map(({ product, photo }) =>
-              photo?.credit ? (
-                <li key={product.slug} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
-                  <Image
-                    src={photo.card}
-                    alt={photo.alt}
-                    width={160}
-                    height={100}
-                    loading="lazy"
-                    className="h-[100px] w-[160px] shrink-0 rounded-xl object-cover"
-                  />
-                  <div className="min-w-0 text-sm">
-                    <Link href={ROUTES.product(product.slug)} className="font-serif text-lg font-bold text-forest hover:underline">
-                      {product.name}
+            {rows.map((row) => (
+              <li key={row.key} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+                <Image
+                  src={row.image}
+                  alt={row.alt}
+                  width={160}
+                  height={100}
+                  loading="lazy"
+                  className="h-[100px] w-[160px] shrink-0 rounded-xl object-cover"
+                />
+                <div className="min-w-0 text-sm">
+                  {row.href ? (
+                    <Link href={row.href} className="font-serif text-lg font-bold text-forest hover:underline">
+                      {row.title}
                     </Link>
-                    <p className="mt-1 text-ink/70">{photo.alt}</p>
-                    <p className="mt-2 text-ink/70">
-                      Photo by{" "}
-                      <a href={photo.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-2">
-                        {photo.credit.author}
-                      </a>{" "}
-                      via Wikimedia Commons, licensed{" "}
-                      <a href={photo.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-2">
-                        {photo.credit.license}
-                      </a>
-                      . Cropped and resized.
-                    </p>
-                  </div>
-                </li>
-              ) : null,
-            )}
+                  ) : (
+                    <p className="font-serif text-lg font-bold text-forest">{row.title}</p>
+                  )}
+                  <p className="mt-1 text-ink/70">{row.alt}</p>
+                  <p className="mt-2 text-ink/70">
+                    Photo by{" "}
+                    <a href={row.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-2">
+                      {row.credit.author}
+                    </a>{" "}
+                    via Wikimedia Commons, licensed{" "}
+                    <a href={row.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-2">
+                      {row.credit.license}
+                    </a>
+                    . Cropped and resized.
+                  </p>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </Section>

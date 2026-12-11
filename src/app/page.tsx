@@ -159,7 +159,7 @@ export default function HomePage() {
           title="Six registered agro operations"
           description="Our company is registered for the following agricultural and livestock activities."
         />
-        <OperationsGrid className="mt-12" />
+        <OperationsGrid photos className="mt-12" />
         <div className="mt-10 text-center">
           <ButtonLink href={ROUTES.operations} variant="outline">
             Explore our operations <ArrowRight className="h-4 w-4" aria-hidden />

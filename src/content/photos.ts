@@ -113,3 +113,30 @@ export const photoFor = (slug: string) => {
     card: `/images/products/${slug}-card.webp`,
   };
 };
+
+/** A non-product photo used somewhere on the site (e.g. a section background). */
+export interface SitePhoto {
+  src: string;
+  alt: string;
+  /** Where it appears, shown on the Photo Credits page. */
+  usedOn: string;
+  credit?: PhotoCredit;
+}
+
+/**
+ * Photos that are not product photos (e.g. a card background). Same rule as
+ * above: remove `credit` when you replace a photo with your own.
+ */
+export const SITE_PHOTOS = {
+  mixedFarmingCard: {
+    src: "/images/operations/mixed-farming.webp",
+    alt: "Sunset over a Terai paddy field being prepared for rice planting, Nepal",
+    usedOn: "Registered operations: Integrated Mixed Farming card",
+    credit: {
+      author: "Manu karki",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Sunset_in_Terai,_Nepal.jpg",
+    },
+  },
+} satisfies Record<string, SitePhoto>;
